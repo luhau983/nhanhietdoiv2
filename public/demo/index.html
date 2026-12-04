@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Website Nhà Nhiệt Đới</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE product tour for a studio owner: calm, image-led, few words
+   IDEA the studio's own brochure, light like an Apple store page, orange taken from the bird-of-paradise logo
+   PICTURE the live site on a laptop with the tablet and phone versions standing in front of it
+   COLOUR white hero with a warm orange glow, grey ground #f5f5f7, orange #f17423 accent, ink #1d1d1f; light only
+   TYPE Manrope 800 titles + Manrope text, the face the website itself uses
+   LAYOUT title across the top of the hero, three devices beneath; then one band per device */
+:root{color-scheme:light;--bg:#f5f5f7;--card:#fff;--ink:#1d1d1f;--mute:#5c5c63;--line:#e3e3e7;--accent:#f17423;--accentink:#9a4208;--band:#fff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(32px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.hero{background:radial-gradient(90% 70% at 70% 100%,#ffe6d1 0%,rgba(255,230,209,0) 70%),#fff;color:var(--ink);padding-bottom:0;border-bottom:1px solid var(--line)}
+.brand img{height:40px;width:auto}
+.hero h1{font-size:clamp(32px,4.6vw,52px);font-weight:800;line-height:1.08;letter-spacing:-.02em;margin:28px 0 14px;max-width:16em;text-wrap:balance}
+.lead{color:var(--mute);font-size:17px;max-width:44em;margin:0}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 0}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;font-weight:700;text-decoration:none;font-size:15px}
+.btn.fill{background:var(--accent);color:#111}
+.btn.ghost{border:1px solid #c9c9cf;color:var(--ink);background:#fff}
+.btn:focus-visible,.shot:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.stage{position:relative;margin:clamp(32px,5vw,56px) auto 0;max-width:1080px;padding-bottom:clamp(24px,4vw,48px)}
+.laptop{margin:0 9% 0 12%}
+.screen{background:#e9e9ed;border:1px solid #d4d4da;border-radius:14px 14px 0 0;padding:10px;box-shadow:0 30px 60px -34px rgba(70,40,15,.35)}
+.screen img{border-radius:4px;aspect-ratio:16/10;object-fit:cover;object-position:top}
+.base{height:16px;background:linear-gradient(#e4e4e9,#c3c3ca);border-radius:0 0 18px 18px;margin:0 -4%}
+.tablet{position:absolute;left:0;bottom:clamp(8px,2vw,24px);width:clamp(120px,25%,270px);background:#f2f2f5;border:2px solid #d0d0d6;border-radius:20px;padding:8px;box-shadow:16px 26px 44px -22px rgba(70,40,15,.4)}
+.tablet img{border-radius:12px;aspect-ratio:820/1180;object-fit:cover;object-position:top}
+.phone{position:absolute;right:0;bottom:clamp(8px,2vw,24px);width:clamp(90px,18%,190px);background:#f2f2f5;border:2px solid #d0d0d6;border-radius:26px;padding:6px;box-shadow:-16px 26px 44px -22px rgba(70,40,15,.4)}
+.phone img{border-radius:20px;aspect-ratio:390/844;object-fit:cover;object-position:top}
+.toc{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.toc .wrap{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px)}
+.toc a{flex:none;text-decoration:none;font-size:14px;font-weight:700;padding:8px 14px;border-radius:999px;color:var(--mute)}
+.toc a:hover{background:var(--card);color:var(--ink)}
+h2{font-size:clamp(26px,3vw,36px);font-weight:800;line-height:1.1;letter-spacing:-.02em;margin:0 0 8px}
+.sub{color:var(--mute);margin:0 0 28px;max-width:46em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.card.wide{grid-column:span 2}
+.shot{all:unset;cursor:zoom-in;display:block;background:#ececf0;border-bottom:1px solid var(--line)}
+.shot img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top}
+.txt{padding:14px 18px 18px}
+.txt h3{font-size:17px;font-weight:700;margin:0 0 4px;line-height:1.3}
+.txt p{margin:0;color:var(--mute);font-size:15px}
+.row{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 18px}
+.dv{scroll-snap-align:start}
+.dv.ph{flex:0 0 clamp(200px,24vw,250px)}
+.dv.tb{flex:0 0 clamp(250px,32vw,340px)}
+.dv .shot{background:#f2f2f5;border:2px solid #d0d0d6}
+.dv.ph .shot{border-radius:30px;padding:7px}
+.dv.tb .shot{border-radius:22px;padding:9px}
+.dv.ph .shot img{border-radius:22px;aspect-ratio:390/844}
+.dv.tb .shot img{border-radius:12px;aspect-ratio:820/1180}
+.dv h3{font-size:16px;font-weight:700;margin:12px 4px 2px}
+.dv p{margin:0 4px;color:var(--mute);font-size:14px}
+.rowbtn{display:flex;gap:8px;justify-content:flex-end;margin-top:-6px}
+.rowbtn button{all:unset;cursor:pointer;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;font-size:20px}
+.rowbtn button:focus-visible{outline:3px solid var(--accent)}
+.extra{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line)}
+.extra li{padding:14px 20px 14px 0;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:2px}
+.extra b{font-size:15px}
+.extra span{color:var(--mute);font-size:14px}
+@media(max-width:820px){.extra{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.extra{grid-template-columns:minmax(0,1fr)}}
+.note{background:#fff1e4;color:#5c3a1c;border-top:1px solid #f6d9bd}
+.note .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:center;justify-content:space-between}
+.note p{margin:0;max-width:52em}
+.note b{color:var(--ink)}
+dialog{border:0;padding:0;background:transparent;max-width:min(1200px,94vw);max-height:92vh;overflow:auto;border-radius:12px}
+dialog::backdrop{background:rgba(0,0,0,.82)}
+dialog img{border-radius:12px;cursor:zoom-out;max-height:84vh;width:auto;margin:0 auto}
+dialog .cap{color:#f5f5f7;font-size:14px;padding:10px 4px;text-align:center}
+@media(max-width:720px){.card.wide{grid-column:auto}.laptop{margin:0 14% 0 6%}.tablet{display:none}}
+@media(prefers-reduced-motion:no-preference){.card{transition:transform .25s cubic-bezier(.22,1,.36,1)}.card:hover{transform:translateY(-3px)}}
+@media print{
+  body{background:#fff}
+  .toc,.rowbtn,.cta{display:none}
+  .band{padding:18px 0}
+  .hero{background:#fff;border:0}
+  .row{flex-wrap:wrap;overflow:visible;gap:14px}
+  .dv.ph{flex:0 0 calc(20% - 12px)}
+  .dv.tb{flex:0 0 calc(25% - 11px)}
+  .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  .card,.dv,.extra li,.note{break-inside:avoid}
+  h2{break-after:avoid}
+}
+</style>
+</head>
+<body>
+<header class="band hero">
+  <div class="wrap">
+    <div class="brand"><img src="anh/logo.png" alt="Nhà Nhiệt Đới, The Architecture Studio" width="800" height="195"></div>
+    <h1>Website giới thiệu studio kiến trúc</h1>
+    <p class="lead">Website trình bày các công trình của Nhà Nhiệt Đới, lấy hình ảnh làm trọng tâm. Khách hàng có thể lọc dự án theo loại công trình, xem thư viện ảnh của từng dự án và liên hệ trực tiếp qua điện thoại, Zalo hoặc Messenger. Giao diện hiển thị tốt trên máy tính, tablet và điện thoại.</p>
+    <div class="cta">
+      <a class="btn fill" href="https://nhanhietdoiv2.netlify.app/">Xem website demo ↗</a>
+      <a class="btn ghost" href="#dien-thoai">Giao diện điện thoại</a>
+    </div>
+    <div class="stage" aria-hidden="true">
+      <div class="laptop"><div class="screen"><img src="anh/d01-trang-chu.jpg" alt=""></div><div class="base"></div></div>
+      <div class="tablet"><img src="anh/t01-trang-chu.jpg" alt=""></div>
+      <div class="phone"><img src="anh/m01-trang-chu.jpg" alt=""></div>
+    </div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Mục lục"><div class="wrap">
+  <a href="#may-tinh">Máy tính</a><a href="#tablet">Tablet</a><a href="#dien-thoai">Điện thoại</a><a href="#them">Tính năng khác</a></div></nav>
+
+<main>
+  <section class="band" id="may-tinh"><div class="wrap">
+    <h2>Giao diện máy tính</h2>
+    <p class="sub">Website gồm năm trang chính và trang chi tiết riêng cho từng dự án, hiện có 13 dự án. Hình ảnh công trình được ưu tiên, nội dung chữ tinh gọn. Bấm vào ảnh để xem cỡ lớn.</p>
+    <div class="grid" id="g-desktop"></div>
+  </div></section>
+
+  <section class="band" id="tablet" style="padding-top:0"><div class="wrap">
+    <h2>Giao diện tablet</h2>
+    <p class="sub">Lưới ảnh chuyển sang ba cột; thanh điều hướng và nút liên hệ nhanh giữ nguyên như bản máy tính. Vuốt ngang để xem các màn hình.</p>
+    <div class="row" id="g-tablet"></div>
+    <div class="rowbtn"><button type="button" data-row="g-tablet" data-dir="-1" aria-label="Ảnh tablet trước">‹</button><button type="button" data-row="g-tablet" data-dir="1" aria-label="Ảnh tablet sau">›</button></div>
+  </div></section>
+
+  <section class="band" id="dien-thoai" style="padding-top:0"><div class="wrap">
+    <h2>Giao diện điện thoại</h2>
+    <p class="sub">Phần lớn khách hàng truy cập bằng điện thoại, nên giao diện này được tối ưu riêng: lưới ảnh hai cột, cỡ chữ dễ đọc, thanh liên hệ nhanh (Gọi điện, Zalo, Messenger) cố định ở cuối màn hình. Vuốt ngang để xem các màn hình.</p>
+    <div class="row" id="g-phone"></div>
+    <div class="rowbtn"><button type="button" data-row="g-phone" data-dir="-1" aria-label="Ảnh điện thoại trước">‹</button><button type="button" data-row="g-phone" data-dir="1" aria-label="Ảnh điện thoại sau">›</button></div>
+  </div></section>
+
+  <section class="band" id="them" style="padding-top:0"><div class="wrap">
+    <h2>Tính năng khác</h2>
+    <ul class="extra">
+      <li><b>Tốc độ tải nhanh</b><span>Ảnh được nén và chọn kích thước phù hợp với từng màn hình</span></li>
+      <li><b>Bố cục ổn định</b><span>Khung chờ hiển thị trong lúc ảnh tải, trang không bị xô lệch khi mạng chậm</span></li>
+      <li><b>Chuyển trang mượt mà</b><span>Ảnh công trình phóng lớn thành ảnh bìa của trang dự án</span></li>
+      <li><b>Tối ưu tìm kiếm Google</b><span>Tiêu đề và mô tả riêng cho từng trang, sơ đồ trang, dữ liệu doanh nghiệp</span></li>
+      <li><b>Chia sẻ kèm ảnh xem trước</b><span>Đường dẫn dự án gửi qua Zalo, Facebook hiển thị ảnh bìa công trình</span></li>
+      <li><b>Dễ cập nhật dự án</b><span>Mỗi dự án mới chỉ cần một tệp nội dung và một thư mục ảnh</span></li>
+    </ul>
+  </div></section>
+</main>
+
+<footer class="band note" id="can-bo-sung"><div class="wrap">
+  <a class="btn fill" href="https://nhanhietdoiv2.netlify.app/">Xem website demo ↗</a>
+</div></footer>
+
+<dialog id="lb"><img id="lbimg" alt=""><div class="cap" id="lbcap"></div></dialog>
+
+<script>
+{
+  const desktop = [
+    ['d01-trang-chu', 'Trang chủ', 'Một câu định vị thương hiệu, thanh lọc theo loại hình và lưới ảnh 13 công trình. Công trình tiêu biểu được hiển thị ở ô lớn.', true],
+    ['d02-loc-biet-thu', 'Lọc theo loại công trình', 'Chọn “Biệt thự” để chỉ hiển thị các dự án biệt thự. Lưới ảnh sắp xếp lại ngay trên trang, đường dẫn chia sẻ giữ nguyên bộ lọc.'],
+    ['d05-du-an-chi-tiet', 'Trang dự án', 'Ảnh bìa toàn màn hình, tiếp theo là tên dự án, loại hình và trạng thái công trình.', true],
+    ['d06-thu-vien-anh', 'Thư viện ảnh', 'Ảnh được phân nhóm phối cảnh 3D và ảnh thực tế, với ba kiểu bố cục lưới để lựa chọn.'],
+    ['d07-xem-anh-lon', 'Xem ảnh cỡ lớn', 'Bấm vào ảnh để xem toàn màn hình, dùng mũi tên để chuyển ảnh.'],
+    ['d08-dich-vu', 'Dịch vụ', 'Bốn dịch vụ, mỗi dịch vụ được minh họa bằng một ảnh công trình và một câu mô tả ngắn.'],
+    ['d09-loai-cong-trinh', 'Loại công trình', 'Bảy loại công trình trình bày bằng hình ảnh. Bấm vào từng loại để xem các dự án tương ứng.'],
+    ['d10-quy-trinh', 'Quy trình làm việc', 'Bốn giai đoạn, tám bước, từ tư vấn nhu cầu đến bàn giao công trình.'],
+    ['d11-gioi-thieu', 'Giới thiệu', 'Ảnh khổ lớn cùng số năm hoạt động và số dự án, được cập nhật tự động.'],
+    ['d12-vi-sao-chon', 'Lý do lựa chọn và đội ngũ', 'Bốn lý do lựa chọn studio, trình bày ngắn gọn, kèm danh sách kiến trúc sư.'],
+    ['d13-bao-chi', 'Báo chí', 'Hai bài viết trên VnExpress về công trình của studio, dẫn trực tiếp đến bài gốc.'],
+    ['d14-lien-he', 'Liên hệ', 'Mỗi kênh liên hệ một thẻ riêng: điện thoại, Zalo, Messenger, email, Facebook, YouTube.'],
+    ['d04-nut-lien-he', 'Nút liên hệ nhanh', 'Luôn hiển thị ở góc phải mọi trang, bấm để mở các kênh liên hệ.']
+  ];
+  const tablet = [
+    ['t01-trang-chu', 'Trang chủ', 'Lưới ảnh ba cột.'],
+    ['t02-loc-biet-thu', 'Lọc loại công trình', 'Bộ lọc xếp thành hai hàng.'],
+    ['t05-du-an-chi-tiet', 'Trang dự án', 'Ảnh bìa, tiếp theo là thông tin dự án.'],
+    ['t06-thu-vien-anh', 'Thư viện ảnh', 'Có nút đổi kiểu bố cục.'],
+    ['t07-xem-anh-lon', 'Xem ảnh lớn', 'Xem toàn màn hình trên nền tối.'],
+    ['t08-dich-vu', 'Dịch vụ', 'Hai cột, kèm mô tả ngắn.'],
+    ['t09-loai-cong-trinh', 'Loại công trình', 'Trình bày ba cột ảnh.'],
+    ['t10-quy-trinh', 'Quy trình', 'Bốn giai đoạn chia hai cột.'],
+    ['t11-gioi-thieu', 'Giới thiệu', 'Ảnh khổ lớn và hai số liệu chính.'],
+    ['t12-vi-sao-chon', 'Lý do lựa chọn', 'Kèm danh sách kiến trúc sư.'],
+    ['t13-bao-chi', 'Báo chí', 'Hai bài viết trên VnExpress.'],
+    ['t14-lien-he', 'Liên hệ', 'Thẻ liên hệ chia hai cột.'],
+    ['t04-nut-lien-he', 'Nút liên hệ nhanh', 'Hiển thị ở góc phải mọi trang.'],
+    ['t03-loi-moi-lien-he', 'Lời mời cuối trang', 'Nút liên hệ và số điện thoại.']
+  ];
+  const phone = [
+    ['m01-trang-chu', 'Trang chủ', 'Hình ảnh công trình hiển thị ngay.'],
+    ['m02-loc-biet-thu', 'Lọc loại công trình', 'Thanh lọc cố định khi cuộn trang.'],
+    ['m05-du-an-chi-tiet', 'Trang dự án', 'Ảnh bìa trước, thông tin sau.'],
+    ['m06-thu-vien-anh', 'Thư viện ảnh', 'Phân nhóm 3D và thực tế.'],
+    ['m07-xem-anh-lon', 'Xem ảnh lớn', 'Vuốt ngang để chuyển ảnh.'],
+    ['m08-dich-vu', 'Dịch vụ', 'Bốn dịch vụ, minh họa bằng ảnh.'],
+    ['m09-loai-cong-trinh', 'Loại công trình', 'Chạm để xem dự án tương ứng.'],
+    ['m10-quy-trinh', 'Quy trình', 'Bốn giai đoạn, tám bước.'],
+    ['m11-gioi-thieu', 'Giới thiệu', 'Số năm hoạt động, số dự án.'],
+    ['m12-vi-sao-chon', 'Lý do lựa chọn', 'Kèm danh sách kiến trúc sư.'],
+    ['m13-bao-chi', 'Báo chí', 'Chạm để đọc bài gốc.'],
+    ['m14-lien-he', 'Liên hệ', 'Thẻ lớn, dễ thao tác.'],
+    ['m04-menu', 'Menu', 'Kèm nút gọi điện và Zalo.'],
+    ['m03-loi-moi-lien-he', 'Thanh liên hệ nhanh', 'Cố định ở cuối màn hình.']
+  ];
+
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  const card = ([img, t, d, wide]) =>
+    `<article class="card${wide ? ' wide' : ''}"><button class="shot" type="button" data-full="${esc(img)}" data-cap="${esc(t)}" aria-label="Phóng to ảnh ${esc(t)}"><img src="anh/${esc(img)}.jpg" alt="${esc(t)}, bản máy tính"></button><div class="txt"><h3>${esc(t)}</h3><p>${esc(d)}</p></div></article>`;
+  const device = (cls, label) => ([img, t, d]) =>
+    `<div class="dv ${cls}"><button class="shot" type="button" data-full="${esc(img)}" data-cap="${esc(t)}" aria-label="Phóng to ảnh ${esc(t)}"><img src="anh/${esc(img)}.jpg" alt="${esc(t)}, bản ${label}"></button><h3>${esc(t)}</h3><p>${esc(d)}</p></div>`;
+
+  document.getElementById('g-desktop').innerHTML = desktop.map(card).join('');
+  document.getElementById('g-tablet').innerHTML = tablet.map(device('tb', 'tablet')).join('');
+  document.getElementById('g-phone').innerHTML = phone.map(device('ph', 'điện thoại')).join('');
+
+  const step = (row, dir) => row.scrollBy({ left: dir * (row.querySelector('.dv').offsetWidth + 18), behavior: 'smooth' });
+  document.querySelectorAll('.rowbtn button').forEach((btn) => {
+    btn.addEventListener('click', () => step(document.getElementById(btn.dataset.row), Number(btn.dataset.dir)));
+  });
+  document.querySelectorAll('.row').forEach((row) => {
+    row.tabIndex = 0;
+    row.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') step(row, 1);
+      if (e.key === 'ArrowLeft') step(row, -1);
+    });
+  });
+
+  const lb = document.getElementById('lb');
+  const lbimg = document.getElementById('lbimg');
+  const lbcap = document.getElementById('lbcap');
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('.shot');
+    if (!b) return;
+    lbimg.src = 'anh/' + b.dataset.full + '.jpg';
+    lbimg.alt = b.dataset.cap;
+    lbcap.textContent = b.dataset.cap;
+    lb.scrollTop = 0;
+    try { lb.showModal(); } catch (err) { /* khung xem không cho mở hộp thoại: bỏ qua */ }
+  });
+  lb.addEventListener('click', () => lb.close());
+}
+</script>
+</body>
+</html>
