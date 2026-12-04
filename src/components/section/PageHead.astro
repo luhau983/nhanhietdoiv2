@@ -12,8 +12,8 @@ interface Props {
 const { title, lead } = Astro.props;
 ---
 
-<header class="px-5 pt-[calc(var(--header-h)+2rem)] pb-6 md:px-10 md:pt-[calc(var(--header-h)+4rem)] md:pb-12">
-  <h1 class="text-display leading-[1.12] font-semibold tracking-[-0.015em]">{title}</h1>
-  {lead && <p class="mt-3 max-w-[46ch] text-lead text-ink-soft md:mt-4">{lead}</p>}
+<header class="px-5 pt-[calc(var(--header-h)+1rem)] pb-3 md:px-10 md:pt-[calc(var(--header-h)+4rem)] md:pb-12">
+  <h1 class="text-[1.5rem] leading-[1.2] font-semibold tracking-[-0.015em] md:text-display md:leading-[1.12]">{title}</h1>
+  {lead && <p class="mt-1 max-w-[46ch] text-[0.9375rem] text-ink-soft md:mt-4 md:text-lead">{lead}</p>}
   <slot />
 </header>

@@ -1,17 +1,20 @@
 ---
-import { Picture } from 'astro:assets';
+import { Image, Picture } from 'astro:assets';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Band from '@/components/section/Band.astro';
-import IndexList from '@/components/section/IndexList.astro';
 import PageHead from '@/components/section/PageHead.astro';
 import Press from '@/components/section/Press.astro';
 import ClosingCta from '@/components/section/ClosingCta.astro';
 import studioImage from '@/assets/studio.jpg';
+import { projectPath } from '@/config/routes';
 import { site } from '@/config/site';
 import { TEAM, VALUES, WHY_US } from '@/config/studio';
-import { getProjects } from '@/lib/projects';
+import { coverAlt, getProjects } from '@/lib/projects';
 
 const projects = await getProjects();
+
+// Ba công trình chen giữa các mục chữ — trang giới thiệu vẫn phải là trang ảnh.
+const showcase = projects.slice(0, 3);
 
 // Chỉ giữ con số kiểm chứng được lúc build: năm hoạt động và số dự án đã đăng.
 const stats = [
@@ -60,12 +63,49 @@ const stats = [
     }
   </dl>
 
+  <!-- Ba giá trị là ba TỪ, đọc một lần là xong; không kèm đoạn diễn giải. -->
   <Band label="Giá trị">
-    <IndexList items={VALUES} />
+    <ul class="flex flex-wrap gap-x-8 gap-y-2">
+      {VALUES.map((value) => <li class="text-title leading-tight font-semibold">{value.title}</li>)}
+    </ul>
   </Band>
 
+  <ul class="grid grid-cols-3 gap-1 md:gap-2">
+    {
+      showcase.map((project) => (
+        <li>
+          <a href={projectPath(project.id)} class="group block">
+            <div data-skeleton class="aspect-[4/3] overflow-hidden bg-paper-deep">
+              <Image
+                src={project.data.cover}
+                alt={coverAlt(project)}
+                quality={70}
+                widths={[240, 360, 480, 720, 960]}
+                sizes="33.33vw"
+                loading="lazy"
+                data-img-fade
+                class="h-full w-full object-cover transition-transform duration-700 ease-[var(--ease-hover)] group-hover:scale-[1.03]"
+              />
+            </div>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+
   <Band label="Vì sao chọn" tone="deep">
-    <IndexList items={WHY_US} />
+    <ol class="grid gap-x-10 gap-y-5 sm:grid-cols-2">
+      {
+        WHY_US.map((item, i) => (
+          <li class="flex items-center gap-3">
+            <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-ink text-[0.9375rem] font-semibold text-paper tabular-nums">
+              {i + 1}
+            </span>
+            <span class="text-title leading-[1.25] font-semibold">{item.title}</span>
+          </li>
+        ))
+      }
+    </ol>
   </Band>
 
   <Band label="Kiến trúc sư">

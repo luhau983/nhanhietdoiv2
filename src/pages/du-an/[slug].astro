@@ -72,16 +72,39 @@ const ogImage = await getImage({
 <BaseLayout title={d.title} description={description} ogImage={ogImage.src} showFooterContact={false}>
   <article>
     <!--
-      Đầu trang là chữ mực trên nền giấy, cùng khuôn với mọi trang con — không còn hero
-      tối cao 86svh với chữ trắng đè lên ảnh. Ba thông số chính nằm ngay cạnh tên dự án:
-      khách biết đây là loại công trình gì trước khi xem ảnh.
+      Ảnh lên ĐẦU trang, tên và thông số nằm dưới — như trang dự án của các hãng lớn:
+      khách bấm vào một ô nhà là để xem căn nhà đó, không phải để đọc tiêu đề trước.
+      LCP của trang: AVIF trước, WebP sau, JPEG chốt hạ.
     -->
+    <figure
+      data-skeleton
+      class="relative mt-[var(--header-h)] aspect-[4/3] overflow-hidden bg-paper-deep md:aspect-[21/9]"
+      transition:name={coverTransitionName(project)}
+    >
+      <div class="absolute inset-x-0 -top-[7%] h-[114%]">
+        <Picture
+          src={d.cover}
+          alt={coverAlt(project)}
+          formats={['avif', 'webp']}
+          fallbackFormat="jpeg"
+          widths={[640, 1280, 1800, 2400]}
+          sizes="100vw"
+          loading="eager"
+          fetchpriority="high"
+          decoding="sync"
+          data-parallax
+          pictureAttributes={{ class: 'block h-full w-full' }}
+          class="h-full w-full object-cover"
+        />
+      </div>
+    </figure>
+
     <header
-      class="px-5 pt-[calc(var(--header-h)+1.5rem)] pb-8 md:px-10 md:pt-[calc(var(--header-h)+2.5rem)] md:pb-12"
+      class="px-5 pt-4 pb-6 md:px-10 md:pt-8 md:pb-10"
     >
       <BackLink href={ROUTES.projects} label="Tất cả dự án" class="label -my-3 min-h-11" />
 
-      <div class="mt-6 grid gap-6 md:mt-10 lg:grid-cols-12 lg:items-end">
+      <div class="mt-2 grid gap-4 md:mt-4 lg:grid-cols-12 lg:items-end">
         <h1
           class="text-display leading-[1.12] font-semibold tracking-[-0.015em] text-balance lg:col-span-7"
         >
@@ -109,29 +132,6 @@ const ogImage = await getImage({
       </div>
     </header>
 
-    <!-- LCP của trang: AVIF trước, WebP sau, JPEG chốt hạ. -->
-    <figure
-      data-skeleton
-      class="relative aspect-[3/2] overflow-hidden bg-paper-deep md:aspect-[21/9]"
-      transition:name={coverTransitionName(project)}
-    >
-      <div class="absolute inset-x-0 -top-[7%] h-[114%]">
-        <Picture
-          src={d.cover}
-          alt={coverAlt(project)}
-          formats={['avif', 'webp']}
-          fallbackFormat="jpeg"
-          widths={[640, 1280, 1800, 2400]}
-          sizes="100vw"
-          loading="eager"
-          fetchpriority="high"
-          decoding="sync"
-          data-parallax
-          pictureAttributes={{ class: 'block h-full w-full' }}
-          class="h-full w-full object-cover"
-        />
-      </div>
-    </figure>
 
     <!-- Ảnh trước, chữ sau: người xem hồ sơ kiến trúc quyết định bằng ảnh. -->
     <section class="pt-6 pb-16 md:pt-8 md:pb-24">

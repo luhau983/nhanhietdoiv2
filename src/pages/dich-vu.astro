@@ -1,18 +1,42 @@
 ---
+import { Image } from 'astro:assets';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Band from '@/components/section/Band.astro';
-import IndexList from '@/components/section/IndexList.astro';
 import PageHead from '@/components/section/PageHead.astro';
 import ClosingCta from '@/components/section/ClosingCta.astro';
-import { ROUTES, typePath } from '@/config/routes';
+import { typePath } from '@/config/routes';
 import { PROCESS_BY_PHASE, SERVICES } from '@/config/services';
 import { site } from '@/config/site';
 import { countByType, getProjects } from '@/lib/projects';
 
 const projects = await getProjects();
-// Chỉ nêu loại hình đã có dự án: một cái tên không bấm được chỉ làm khách thắc mắc.
-const types = countByType(projects).filter((type) => type.count > 0);
 const ctaProject = projects.find((p) => p.data.featured) ?? projects[0];
+const byId = (id: string) => projects.find((p) => p.id === id);
+
+/*
+  Ảnh minh hoạ cho từng dịch vụ, lấy từ chính dự án của studio. Chọn tay theo nội dung
+  ảnh: mặt tiền cho kiến trúc, phòng khách cho nội thất, phối cảnh có vườn cho sân vườn,
+  ảnh chụp công trình xong cho thi công. Dự án nào bị gỡ thì ô đó tự rơi về ảnh bìa đầu.
+*/
+const SERVICE_IMAGES: Record<string, ImageMetadata | undefined> = {
+  'thiet-ke-kien-truc': byId('du-an-03')?.data.cover,
+  'thiet-ke-noi-that': byId('du-an-01')?.data.cover,
+  'thiet-ke-landscape': byId('du-an-04')?.data.cover,
+  'thi-cong-xay-dung': byId('du-an-10')?.data.gallery.find((g) => g.kind === 'thuc-te')?.src,
+};
+
+const services = SERVICES.map((service) => ({
+  ...service,
+  image: SERVICE_IMAGES[service.slug] ?? projects[0]?.data.cover,
+}));
+
+// Mỗi loại công trình một ô ảnh: ảnh bìa của dự án đầu tiên thuộc loại đó.
+const types = countByType(projects)
+  .filter((type) => type.count > 0)
+  .map((type) => ({ ...type, image: projects.find((p) => p.data.type === type.slug)?.data.cover }));
+
+const TILE_SIZES = '(min-width: 1024px) 25vw, 50vw';
+const TILE_WIDTHS = [240, 360, 480, 720];
 ---
 
 <BaseLayout
@@ -22,56 +46,93 @@ const ctaProject = projects.find((p) => p.data.featured) ?? projects[0];
 >
   <PageHead title="Dịch vụ" />
 
-  <Band label="Nhận làm">
-    <ol class="grid gap-3 sm:grid-cols-2">
+  <!--
+    Ảnh dẫn, chữ theo: mỗi dịch vụ một ảnh của chính studio + tên. Câu mô tả chỉ hiện từ
+    khổ tablet — trên điện thoại hai cột, thêm một đoạn văn dưới mỗi ảnh là thành trang chữ.
+  -->
+  <section class="px-5 pb-12 md:px-10 md:pb-20" aria-label="Các dịch vụ">
+    <ol class="grid grid-cols-2 gap-x-3 gap-y-7 md:gap-x-5 md:gap-y-10 lg:grid-cols-4">
       {
-        SERVICES.map((service) => (
-          <li id={service.slug} class="card scroll-mt-[calc(var(--header-h)+1rem)] p-5 md:p-7">
-            <span class="label tabular-nums">{service.num}</span>
-            <h3 class="mt-2 text-title leading-[1.3] font-semibold">{service.label}</h3>
-            <p class="mt-2 text-base text-ink-soft">{service.body}</p>
+        services.map((service, i) => (
+          <li id={service.slug} class="scroll-mt-[calc(var(--header-h)+1rem)]">
+            <div data-skeleton class="aspect-[4/3] overflow-hidden bg-paper-deep">
+              {service.image && (
+                <Image
+                  src={service.image}
+                  alt=""
+                  quality={70}
+                  widths={TILE_WIDTHS}
+                  sizes={TILE_SIZES}
+                  loading={i < 2 ? 'eager' : 'lazy'}
+                  class="h-full w-full object-cover"
+                />
+              )}
+            </div>
+            <h2 class="mt-2.5 text-[0.9375rem] leading-snug font-semibold md:mt-3 md:text-title">
+              {service.label}
+            </h2>
+            <p class="mt-1 text-[0.9375rem] text-ink-soft max-md:hidden">{service.body}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <Band label="Loại công trình" tone="deep">
+    <ul class="grid grid-cols-2 gap-x-3 gap-y-6 md:grid-cols-3 md:gap-x-5 lg:grid-cols-4">
+      {
+        types.map((type) => (
+          <li>
+            <a href={typePath(type.slug)} class="group block">
+              <div data-skeleton class="aspect-[4/3] overflow-hidden bg-paper">
+                {type.image && (
+                  <Image
+                    src={type.image}
+                    alt=""
+                    quality={70}
+                    widths={TILE_WIDTHS}
+                    sizes={TILE_SIZES}
+                    loading="lazy"
+                    data-img-fade
+                    class="h-full w-full object-cover transition-transform duration-700 ease-[var(--ease-hover)] group-hover:scale-[1.03]"
+                  />
+                )}
+              </div>
+              <p class="mt-2.5 flex items-baseline justify-between gap-2 text-[0.9375rem] leading-snug font-semibold">
+                <span class="link-underline">{type.short}</span>
+                <span class="text-[0.8125rem] font-normal text-muted tabular-nums">{type.count}</span>
+              </p>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </Band>
+
+  <!-- Quy trình: bốn giai đoạn, mỗi giai đoạn hai tên bước. Không kèm câu diễn giải. -->
+  <Band label="Quy trình" id="quy-trinh">
+    <ol class="grid grid-cols-2 gap-x-4 gap-y-8 lg:grid-cols-4">
+      {
+        PROCESS_BY_PHASE.map((phase, i) => (
+          <li>
+            <span class="flex h-8 w-8 items-center justify-center rounded-full bg-ink text-[0.9375rem] font-semibold text-paper tabular-nums">
+              {i + 1}
+            </span>
+            <p class="mt-3 text-title leading-[1.25] font-semibold">{phase.label}</p>
+            <ul class="mt-1.5 space-y-0.5 text-[0.9375rem] text-ink-soft">
+              {phase.steps.map((step) => <li>{step.title}</li>)}
+            </ul>
           </li>
         ))
       }
     </ol>
   </Band>
 
-  <Band label="Loại công trình" tone="deep">
-    <ul class="flex flex-wrap gap-2">
-      {
-        types.map((type) => (
-          <li>
-            <a
-              href={typePath(type.slug)}
-              class="inline-flex min-h-11 items-center gap-2 rounded-full border border-ink/25 bg-paper px-4 text-[0.9375rem] font-medium transition-colors duration-300 hover:border-ink"
-            >
-              {type.label}
-              <span class="text-[0.8125rem] font-normal text-muted tabular-nums">{type.count}</span>
-            </a>
-          </li>
-        ))
-      }
-    </ul>
-
-    <a href={ROUTES.projects} class="link-underline mt-6 inline-block text-[0.9375rem] font-medium">
-      Xem tất cả {projects.length} dự án →
-    </a>
-  </Band>
-
-  <Band label="Quy trình" id="quy-trinh">
-    <div class="space-y-10">
-      {
-        PROCESS_BY_PHASE.map((phase, i) => (
-          <div>
-            <p class="mb-3 text-base font-semibold">
-              <span class="text-muted">Giai đoạn {i + 1} ·</span> {phase.label}
-            </p>
-            <IndexList items={phase.steps} />
-          </div>
-        ))
-      }
-    </div>
-  </Band>
-
   <ClosingCta image={ctaProject?.data.cover} />
 </BaseLayout>
+
+<style>
+  .group:hover .link-underline::after {
+    transform: scaleX(1);
+  }
+</style>
