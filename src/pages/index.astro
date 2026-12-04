@@ -3,18 +3,14 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import Intro from '@/components/home/Intro.astro';
 import TypeFilter from '@/components/project/TypeFilter.astro';
 import WorkWall from '@/components/project/WorkWall.astro';
-import Band from '@/components/section/Band.astro';
-import Press from '@/components/section/Press.astro';
 import ClosingCta from '@/components/section/ClosingCta.astro';
 import { ROUTES } from '@/config/routes';
-import { PROCESS, PROCESS_BY_PHASE } from '@/config/services';
 import { countByType, getProjects } from '@/lib/projects';
 
 /*
-  Trang chủ là nơi XEM NHÀ: các ô công trình chiếm màn hình đầu.
-    1. Làm dịch vụ gì?    → Intro: một hàng mảnh 4 dịch vụ sát header.
-    2. Làm công trình gì?  → Thanh loại hình + lưới ô nhà (ô đầu lớn 2×2).
-    3. Làm thế nào, ai nói? → Quy trình 4 giai đoạn, báo chí, lời mời.
+  Trang chủ chỉ để XEM NHÀ, như trang chủ của các hãng kiến trúc lớn: một dòng định vị,
+  thanh loại hình, lưới ô nhà, rồi lời mời liên hệ. Quy trình nằm ở trang Dịch vụ, báo chí
+  ở trang Giới thiệu — không nhắc lại ở đây.
 */
 const all = await getProjects();
 
@@ -31,17 +27,7 @@ const ctaProject = all.find((p) => p.data.featured) ?? all[0];
   <Intro />
 
   <section id="du-an" aria-labelledby="du-an-title" class="pb-14 md:pb-24">
-    <div class="flex items-baseline justify-between gap-4 px-5 max-md:sr-only md:px-10 md:pt-14 md:pb-3">
-      <h2 id="du-an-title" class="h-section">Dự án</h2>
-      {
-        // Lưới bên dưới đã hiện hết thì không mời sang một trang y hệt.
-        hasMore && (
-          <a href={ROUTES.projects} class="link-underline text-[0.9375rem] font-medium text-ink-soft">
-            Xem tất cả {all.length} →
-          </a>
-        )
-      }
-    </div>
+    <h2 id="du-an-title" class="sr-only">Dự án</h2>
 
     <TypeFilter types={countByType(wall)} total={wall.length} class="md:py-4" />
     <div class="h-4 md:hidden"></div>
@@ -56,26 +42,5 @@ const ctaProject = all.find((p) => p.data.featured) ?? all[0];
     }
   </section>
 
-  <!-- Chỉ bốn tên giai đoạn. Tám bước chi tiết nằm ở trang Dịch vụ cho ai muốn đọc. -->
-  <Band label="Quy trình">
-    <ol class="grid grid-cols-2 gap-x-4 gap-y-6 lg:grid-cols-4">
-      {
-        PROCESS_BY_PHASE.map((phase, i) => (
-          <li class="flex items-center gap-3">
-            <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-ink text-[0.9375rem] font-semibold text-paper tabular-nums">
-              {i + 1}
-            </span>
-            <span class="text-title leading-[1.25] font-semibold">{phase.label}</span>
-          </li>
-        ))
-      }
-    </ol>
-
-    <a href={`${ROUTES.services}#quy-trinh`} class="link-underline mt-8 inline-block text-[0.9375rem] font-medium">
-      Xem {PROCESS.length} bước →
-    </a>
-  </Band>
-
-  <Press />
   <ClosingCta image={ctaProject?.data.cover} />
 </BaseLayout>

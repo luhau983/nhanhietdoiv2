@@ -1,7 +1,6 @@
 ---
 import { Image } from 'astro:assets';
 import { projectPath } from '@/config/routes';
-import { typeLabel } from '@/config/taxonomy';
 import { coverAlt, coverTransitionName, type Project } from '@/lib/projects';
 
 interface Props {
@@ -29,7 +28,7 @@ const FEATURE_WIDTHS = [480, 720, 960, 1280, 1600];
 
 <!--
   Lưới thoáng: ảnh 4:3 giữ khổ ngang của ảnh kiến trúc, có khoảng thở giữa các ô, chú
-  thích nằm DƯỚI ảnh — ảnh không bị lớp phủ đè lên, tên + loại hình luôn đọc được.
+  thích nằm DƯỚI ảnh và chỉ là TÊN công trình — loại hình đã có ở thanh lọc phía trên.
 
   Mỗi ô là flex dọc với khung ảnh flex-1: ô thường thì khung giữ đúng 4:3, còn ô lớn
   (2×2) thì khung tự giãn lấp trọn hai hàng nên đáy ảnh vẫn thẳng với hàng bên cạnh.
@@ -70,9 +69,6 @@ const FEATURE_WIDTHS = [480, 720, 960, 1280, 1600];
               <p class="truncate text-[0.9375rem] leading-snug font-semibold md:text-base">
                 <span class="link-underline">{project.data.title}</span>
               </p>
-              <p class="mt-0.5 truncate text-[0.8125rem] leading-snug text-muted">
-                {typeLabel(project.data.type)}
-              </p>
             </div>
           </a>
         </li>
@@ -95,10 +91,9 @@ const FEATURE_WIDTHS = [480, 720, 960, 1280, 1600];
               </span>
             </span>
           </span>
-          {/* Hai dòng trống giữ chỗ chú thích để đáy ô mực thẳng với đáy ảnh cùng hàng. */}
+          {/* Dòng trống giữ chỗ chú thích để đáy ô mực thẳng với đáy ảnh cùng hàng. */}
           <span class="mt-2.5 block md:mt-3" aria-hidden="true">
             <span class="block text-[0.9375rem] leading-snug md:text-base">&nbsp;</span>
-            <span class="mt-0.5 block text-[0.8125rem] leading-snug">&nbsp;</span>
           </span>
         </a>
       </li>
