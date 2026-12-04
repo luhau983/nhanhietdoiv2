@@ -1,5 +1,11 @@
-/* Open Sans bản variable: một file cho mọi độ đậm 300–800, có đủ dấu tiếng Việt. */
-@import '@fontsource-variable/open-sans';
+/*
+  Manrope bản variable: một file cho mọi độ đậm 200–800, có đủ dấu tiếng Việt.
+
+  Thay Open Sans sau khi thử sáu font trên chính trang này (Inter, Manrope, Plus Jakarta
+  Sans, Montserrat, Lexend, Mulish). Manrope có nét hình học gọn, hợp với site kiến trúc,
+  và hẹp hơn Montserrat/Lexend nên tiêu đề tiếng Việt ít bị rớt dòng trên điện thoại.
+*/
+@import '@fontsource-variable/manrope';
 @import 'tailwindcss';
 
 /* Design token — sửa ở đây là đổi toàn site.
@@ -15,7 +21,7 @@
   --color-accent: #8a5a2b;
 
   --font-sans:
-    'Open Sans Variable', 'Open Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+    'Manrope Variable', 'Manrope', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
 
   /*
     Thang chữ hạ xuống một bậc so với bản đầu.
@@ -77,9 +83,8 @@
     background-color: var(--color-paper);
     color: var(--color-ink);
     font-family: var(--font-sans);
-    /* 400 cho chữ thân bài: Open Sans ở 300 quá mảnh dưới 16px trên màn điện thoại.
-       Tiêu đề lớn vẫn dùng font-light (300) tại chỗ. */
-    font-weight: 400;
+    /* 450 cho chữ thân bài: Manrope ở 400 hơi mảnh dưới 16px trên màn điện thoại. */
+    font-weight: 450;
     line-height: 1.55;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
