@@ -27,7 +27,7 @@ const stats = [
 >
   <PageHead
     title="Giới thiệu"
-    lead={`Văn phòng kiến trúc tại ${site.city}, hoạt động từ ${site.foundedYear}. Ưu tiên ánh sáng, thông gió và vật liệu địa phương.`}
+    lead={`Văn phòng kiến trúc tại ${site.city}, từ ${site.foundedYear}.`}
   />
 
   <figure data-skeleton class="relative aspect-[3/2] overflow-hidden bg-paper-deep md:aspect-[21/9]">
@@ -60,11 +60,11 @@ const stats = [
     }
   </dl>
 
-  <Band label="Giá trị theo đuổi">
+  <Band label="Giá trị">
     <IndexList items={VALUES} />
   </Band>
 
-  <Band label={`Vì sao chọn ${site.name}`} tone="deep">
+  <Band label="Vì sao chọn" tone="deep">
     <IndexList items={WHY_US} />
   </Band>
 

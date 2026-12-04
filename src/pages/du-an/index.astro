@@ -14,7 +14,7 @@ const projects = await getProjects();
   title="Dự án"
   description={`Dự án của ${site.name}: nhà phố, biệt thự, căn hộ, khách sạn — resort, cafe — nhà hàng, spa, showroom.`}
 >
-  <PageHead title="Dự án" lead="Chọn một loại hình để lọc, bấm vào ảnh để xem chi tiết." />
+  <PageHead title="Dự án" />
 
   <TypeFilter types={countByType(projects)} total={projects.length} class="md:pb-4" />
 

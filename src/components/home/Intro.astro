@@ -11,36 +11,34 @@ import { site } from '@/config/site';
   thoại, chỉ còn một hàng bốn chữ "Kiến trúc · Nội thất · Landscape · Thi công" không
   ai giới thiệu — nhìn như thanh tab chứ không biết đây là công ty gì.
 
-  Khối này cố ý thấp (≈250px ở 375px) và KHÔNG có ảnh hero: ô công trình đầu tiên vẫn
-  phải nằm trọn trong màn hình đầu.
+  Khối này cố ý rất thấp (≈110px ở 375px) và ít chữ nhất có thể: một dòng định vị, một
+  hàng bốn dịch vụ tên ngắn. Không ảnh hero, không câu giải thích — vào trang là thấy nhà.
 */
 ---
 
 <section class="pt-[var(--header-h)]" aria-label="Giới thiệu">
-  <div class="px-5 pt-5 pb-5 md:px-10 md:pt-12 md:pb-10">
-    <h1
-      class="max-w-[22ch] text-display leading-[1.12] font-semibold tracking-[-0.015em] text-balance"
-    >
-      {site.positioning}
-    </h1>
-    <p class="mt-2 max-w-[52ch] text-[0.9375rem] text-ink-soft md:mt-4 md:text-lead">
-      Nhà phố, biệt thự, căn hộ, khách sạn, quán cafe, spa, văn phòng.
-      <span class="whitespace-nowrap text-muted">{site.city} · từ {site.foundedYear}</span>
-    </p>
-  </div>
+  <!-- Một dòng định vị, không kèm câu giải thích: loại công trình đã có ở chip lọc và
+       chính các ô nhà ngay bên dưới. -->
+  <h1
+    class="max-w-[22ch] px-5 pt-4 pb-3 text-[1.25rem] leading-[1.25] font-semibold tracking-[-0.01em] text-balance md:px-10 md:pt-12 md:pb-10 md:text-display md:leading-[1.12] md:tracking-[-0.015em]"
+  >
+    {site.positioning}
+  </h1>
 
   <nav aria-label="Dịch vụ" class="border-y border-line">
-    <ol class="grid grid-cols-2 gap-px bg-line md:grid-cols-4">
+    <ol class="grid grid-cols-4 gap-px bg-line">
       {
         SERVICES.map((service) => (
           <li class="bg-paper">
             <a
               href={servicePath(service.slug)}
-              class="group flex h-full min-h-12 items-center justify-between gap-2 py-3 pr-4 pl-5 text-[0.875rem] font-semibold whitespace-nowrap transition-colors duration-300 hover:bg-paper-deep md:px-10 md:py-5 md:text-lead md:font-medium"
+              aria-label={service.label}
+              class="group flex h-full min-h-11 items-center justify-center gap-2 px-1 text-center text-[0.875rem] font-semibold whitespace-nowrap transition-colors duration-300 hover:bg-paper-deep md:justify-between md:px-10 md:py-5 md:text-left md:text-lead md:font-medium"
             >
-              {service.label}
+              <span class="md:hidden">{service.short}</span>
+              <span class="max-md:hidden">{service.label}</span>
               <span
-                class="text-muted transition-[transform,color] duration-500 ease-[var(--ease-hover)] group-hover:translate-x-1 group-hover:text-ink"
+                class="text-muted transition-[transform,color] duration-500 ease-[var(--ease-hover)] group-hover:translate-x-1 group-hover:text-ink max-md:hidden"
                 aria-hidden="true"
               >
                 →

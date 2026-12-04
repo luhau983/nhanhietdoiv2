@@ -5,7 +5,7 @@ import IndexList from '@/components/section/IndexList.astro';
 import PageHead from '@/components/section/PageHead.astro';
 import ClosingCta from '@/components/section/ClosingCta.astro';
 import { ROUTES, typePath } from '@/config/routes';
-import { PROCESS, PROCESS_BY_PHASE, SERVICES } from '@/config/services';
+import { PROCESS_BY_PHASE, SERVICES } from '@/config/services';
 import { site } from '@/config/site';
 import { countByType, getProjects } from '@/lib/projects';
 
@@ -20,9 +20,9 @@ const ctaProject = projects.find((p) => p.data.featured) ?? projects[0];
   description={`${site.name} nhận ${SERVICES.map((s) => s.label.toLowerCase()).join(', ')} cho nhà ở và công trình thương mại.`}
   showFooterContact={false}
 >
-  <PageHead title="Dịch vụ" lead="Từ bản vẽ đầu tiên tới ngày bàn giao: thiết kế riêng từng phần, hoặc trọn gói cả thi công." />
+  <PageHead title="Dịch vụ" />
 
-  <Band label="Studio nhận làm" intro={`${SERVICES.length} dịch vụ, làm riêng lẻ hoặc kết hợp.`}>
+  <Band label="Nhận làm">
     <ol class="grid gap-3 sm:grid-cols-2">
       {
         SERVICES.map((service) => (
@@ -36,7 +36,7 @@ const ctaProject = projects.find((p) => p.data.featured) ?? projects[0];
     </ol>
   </Band>
 
-  <Band label="Loại công trình" intro="Bấm vào một loại để xem các dự án đã làm." tone="deep">
+  <Band label="Loại công trình" tone="deep">
     <ul class="flex flex-wrap gap-2">
       {
         types.map((type) => (
@@ -58,11 +58,7 @@ const ctaProject = projects.find((p) => p.data.featured) ?? projects[0];
     </a>
   </Band>
 
-  <Band
-    label="Quy trình làm việc"
-    intro={`${PROCESS_BY_PHASE.length} giai đoạn, ${PROCESS.length} bước. Gia chủ duyệt xong bước trước mới sang bước sau.`}
-    id="quy-trinh"
-  >
+  <Band label="Quy trình" id="quy-trinh">
     <div class="space-y-10">
       {
         PROCESS_BY_PHASE.map((phase, i) => (
