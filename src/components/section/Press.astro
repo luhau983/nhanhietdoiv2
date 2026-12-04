@@ -6,7 +6,7 @@ import { press } from '@/config/press';
 <!-- Bằng chứng bên thứ ba: báo nào, bài gì, ngày nào — không thêm chữ. -->
 {
   press.length > 0 && (
-    <Band label="Báo chí">
+    <Band label="Báo chí viết về studio">
       <ul class="border-t border-line">
         {press.map((item) => (
           <li>
@@ -18,7 +18,7 @@ import { press } from '@/config/press';
             >
               <span class="label">{item.outlet}</span>
 
-              <span class="text-lead font-light">
+              <span class="text-lead font-medium">
                 {item.title}
                 <span
                   class="ml-2 inline-block text-muted transition-transform duration-500 ease-[var(--ease-hover)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5"

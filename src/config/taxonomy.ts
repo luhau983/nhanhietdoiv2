@@ -1,18 +1,21 @@
 /**
  * Hạng mục dự án — lấy đúng theo taxonomy của website cũ nhanhietdoi.vn.
  *
+ * Nhãn viết thuần Việt, ngăn bằng dấu chấm giữa; `short` là tên một-hai chữ cho chip lọc
+ * (dãy chip đủ tên dài tới 1287px trên màn 375px, phải vuốt mới thấy nửa sau).
+ *
  * Slug giữ nguyên như cũ (/danh-muc/nha-pho/, /danh-muc/biet-thu/...) để khi lên
  * production có thể redirect 1:1 từ URL cũ sang URL mới, không mất thứ hạng tìm kiếm.
  */
 export const PROJECT_TYPES = [
-  { slug: 'nha-pho', label: 'Nhà phố' },
-  { slug: 'biet-thu', label: 'Biệt thự' },
-  { slug: 'can-ho-penthouse', label: 'Căn hộ | Penthouse' },
-  { slug: 'khach-san-resort', label: 'Khách sạn | Resort' },
-  { slug: 'bar-cafe-nha-hang-karaoke', label: 'Cafe | Nhà hàng' },
-  { slug: 'spa-beauty-salon', label: 'Spa | Beauty Salon' },
-  { slug: 'showroom-shop-building-office', label: 'Office | Showroom' },
-  { slug: 'concept', label: 'Concept' },
+  { slug: 'nha-pho', label: 'Nhà phố', short: 'Nhà phố' },
+  { slug: 'biet-thu', label: 'Biệt thự', short: 'Biệt thự' },
+  { slug: 'can-ho-penthouse', label: 'Căn hộ · Penthouse', short: 'Căn hộ' },
+  { slug: 'khach-san-resort', label: 'Khách sạn · Resort', short: 'Khách sạn' },
+  { slug: 'bar-cafe-nha-hang-karaoke', label: 'Cafe · Nhà hàng', short: 'Cafe' },
+  { slug: 'spa-beauty-salon', label: 'Spa · Thẩm mỹ viện', short: 'Spa' },
+  { slug: 'showroom-shop-building-office', label: 'Văn phòng · Showroom', short: 'Văn phòng' },
+  { slug: 'concept', label: 'Ý tưởng', short: 'Ý tưởng' },
 ] as const;
 
 export type ProjectTypeSlug = (typeof PROJECT_TYPES)[number]['slug'];
@@ -42,7 +45,7 @@ export function typeLabel(slug: ProjectTypeSlug): string {
 export const GALLERY_KINDS = [
   { slug: '3d', label: 'Ảnh 3D' },
   { slug: 'thuc-te', label: 'Thực tế' },
-  { slug: 'khac', label: 'Khác' },
+  { slug: 'khac', label: 'Ảnh khác' },
 ] as const;
 
 export type GalleryKind = (typeof GALLERY_KINDS)[number]['slug'];

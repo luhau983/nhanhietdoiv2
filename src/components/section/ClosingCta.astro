@@ -16,7 +16,7 @@ const { image } = Astro.props;
      liên hệ ở footer (showFooterContact={false}) để không mời hai lần liền nhau. -->
 <section
   data-skeleton={image ? 'dark' : undefined}
-  class="relative overflow-hidden bg-ink px-5 py-20 text-white md:px-10 md:py-32"
+  class="relative overflow-hidden bg-ink px-5 py-16 text-white md:px-10 md:py-28"
 >
   {
     image && (
@@ -40,15 +40,17 @@ const { image } = Astro.props;
   }
 
   <div class="relative">
-    <p class="label text-white/60">Liên hệ</p>
-
-    <h2 class="mt-5 max-w-[16ch] text-display leading-[0.98] font-light tracking-[-0.025em] text-balance">
+    <h2 class="max-w-[18ch] text-display leading-[1.12] font-semibold tracking-[-0.015em] text-balance">
       Bắt đầu công trình của bạn.
     </h2>
 
-    <div class="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
+    <p class="mt-4 max-w-[40ch] text-lead text-white/80">
+      Gọi hoặc nhắn cho studio — mọi dự án bắt đầu từ một buổi tư vấn nhu cầu.
+    </p>
+
+    <div class="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
       <CtaLink href={ROUTES.contact} variant="light-solid">Liên hệ studio</CtaLink>
-      <a href={`tel:${site.phoneHref}`} class="link-underline text-lead">{site.phone}</a>
+      <a href={`tel:${site.phoneHref}`} class="link-underline text-lead font-semibold">{site.phone}</a>
     </div>
   </div>
 </section>

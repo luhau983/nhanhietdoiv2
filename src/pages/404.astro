@@ -1,17 +1,19 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import CtaLink from '@/components/ui/CtaLink.astro';
 import { ROUTES } from '@/config/routes';
 ---
 
 <BaseLayout title="Không tìm thấy trang" description="Trang bạn tìm không tồn tại.">
-  <section class="flex min-h-[70svh] flex-col justify-center px-5 py-32 md:px-10">
+  <section class="flex min-h-[60svh] flex-col justify-center px-5 py-28 md:px-10">
     <p class="label">404</p>
-    <h1 class="mt-6 max-w-[24ch] text-display leading-[0.94] font-light tracking-[-0.02em]">
+    <h1 class="mt-6 max-w-[24ch] text-display leading-[1.12] font-semibold tracking-[-0.015em]">
       Không tìm thấy trang này
     </h1>
-    <div class="mt-10 flex flex-wrap gap-x-8 gap-y-3">
-      <a href="/" class="link-underline text-sm">Về trang chủ</a>
-      <a href={ROUTES.projects} class="link-underline text-sm">Xem dự án</a>
+    <p class="mt-3 text-lead text-ink-soft">Đường dẫn có thể đã đổi hoặc bị gõ sai.</p>
+    <div class="mt-8 flex flex-wrap gap-3">
+      <CtaLink href={ROUTES.projects}>Xem dự án</CtaLink>
+      <CtaLink href="/" variant="dark-outline">Về trang chủ</CtaLink>
     </div>
   </section>
 </BaseLayout>

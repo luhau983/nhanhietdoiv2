@@ -4,37 +4,43 @@ import { SERVICES } from '@/config/services';
 import { site } from '@/config/site';
 
 /*
-  Dải mở đầu trang chủ: bốn dịch vụ thành MỘT hàng mảnh ở mọi khổ màn.
+  Mở đầu trang chủ — trả lời trong một lần liếc: studio LÀM GÌ (h1), cho LOẠI CÔNG TRÌNH
+  nào (dòng phụ), rồi bốn dịch vụ bấm được.
 
-  Khách chủ yếu xem bằng điện thoại và chỉ lướt vài giây, nên màn đầu 375×812 phải
-  chứa đủ: làm dịch vụ gì (hàng này, 48px), làm loại nhà gì (thanh loại hình ngay
-  dưới), và nhà trông ra sao (ô công trình). Vì vậy trên điện thoại dùng nhãn ngắn
-  (`short`) và ẩn dòng định danh — logo ở header đã nói tên studio.
+  Khách chủ yếu xem bằng điện thoại và chỉ lướt vài giây. Bản trước giấu h1 trên điện
+  thoại, chỉ còn một hàng bốn chữ "Kiến trúc · Nội thất · Landscape · Thi công" không
+  ai giới thiệu — nhìn như thanh tab chứ không biết đây là công ty gì.
 
-  Cố ý KHÔNG có ảnh hero: thứ chiếm màn hình đầu phải là các ô công trình.
+  Khối này cố ý thấp (≈250px ở 375px) và KHÔNG có ảnh hero: ô công trình đầu tiên vẫn
+  phải nằm trọn trong màn hình đầu.
 */
 ---
 
 <section class="pt-[var(--header-h)]" aria-label="Giới thiệu">
-  <h1 class="label px-5 py-4 max-md:sr-only md:px-10 md:py-5">
-    {site.legalName} <span class="text-muted/70">— {site.city}, từ {site.foundedYear}</span>
-  </h1>
+  <div class="px-5 pt-5 pb-5 md:px-10 md:pt-12 md:pb-10">
+    <h1
+      class="max-w-[22ch] text-display leading-[1.12] font-semibold tracking-[-0.015em] text-balance"
+    >
+      {site.positioning}
+    </h1>
+    <p class="mt-2 max-w-[52ch] text-[0.9375rem] text-ink-soft md:mt-4 md:text-lead">
+      Nhà phố, biệt thự, căn hộ, khách sạn, quán cafe, spa, văn phòng.
+      <span class="whitespace-nowrap text-muted">{site.city} · từ {site.foundedYear}</span>
+    </p>
+  </div>
 
-  <nav aria-label="Dịch vụ" class="border-b border-line md:border-t">
-    <ol class="grid grid-cols-4 gap-px bg-line">
+  <nav aria-label="Dịch vụ" class="border-y border-line">
+    <ol class="grid grid-cols-2 gap-px bg-line md:grid-cols-4">
       {
         SERVICES.map((service) => (
           <li class="bg-paper">
             <a
               href={servicePath(service.slug)}
-              aria-label={service.label}
-              class="group flex h-full min-h-12 items-center justify-center gap-3 px-1 text-center transition-colors duration-300 hover:bg-paper-deep md:justify-start md:px-10 md:py-5 md:text-left"
+              class="group flex h-full min-h-12 items-center justify-between gap-2 py-3 pr-4 pl-5 text-[0.875rem] font-semibold whitespace-nowrap transition-colors duration-300 hover:bg-paper-deep md:px-10 md:py-5 md:text-lead md:font-medium"
             >
-              <span class="label tabular-nums max-md:hidden">{service.num}</span>
-              <span class="text-[0.8125rem] leading-tight md:hidden">{service.short}</span>
-              <span class="text-lead leading-tight max-md:hidden">{service.label}</span>
+              {service.label}
               <span
-                class="ml-auto text-muted transition-[transform,color] duration-500 ease-[var(--ease-hover)] group-hover:translate-x-1 group-hover:text-ink max-lg:hidden"
+                class="text-muted transition-[transform,color] duration-500 ease-[var(--ease-hover)] group-hover:translate-x-1 group-hover:text-ink"
                 aria-hidden="true"
               >
                 →

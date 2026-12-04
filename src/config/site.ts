@@ -22,7 +22,7 @@ export const site = {
   foundedYear: 2012,
 
   description:
-    'Nhà Nhiệt Đới Architecture Studio — thiết kế kiến trúc, nội thất, landscape và thi công xây dựng: nhà phố, biệt thự, căn hộ, khách sạn, cafe và showroom.',
+    'Nhà Nhiệt Đới Architecture Studio — thiết kế kiến trúc, nội thất, sân vườn và thi công xây dựng: nhà phố, biệt thự, căn hộ, khách sạn, cafe và showroom.',
 
   email: 'nhanhietdoikts@gmail.com',
   phone: '0964 990 168',
@@ -37,7 +37,7 @@ export const site = {
   nav: [
     { label: 'Dự án', href: ROUTES.projects },
     { label: 'Dịch vụ', href: ROUTES.services },
-    { label: 'Studio', href: ROUTES.studio },
+    { label: 'Giới thiệu', href: ROUTES.studio },
     { label: 'Liên hệ', href: ROUTES.contact },
   ],
 } as const;

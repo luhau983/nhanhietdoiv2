@@ -1,9 +1,10 @@
 /**
  * Dịch vụ và quy trình — phần trả lời câu "studio nhận làm gì, làm thế nào".
  *
- * Bốn dịch vụ lấy đúng theo menu Dịch vụ của website cũ. Chỉ có tên: site cũ không
- * còn trang mô tả, nên không tự viết phạm vi công việc thay studio. Khi studio gửi
- * mô tả thì thêm field `body` — IndexList đã hỗ trợ sẵn.
+ * Bốn dịch vụ lấy đúng theo menu Dịch vụ của website cũ.
+ * `body` là MÔ TẢ NHÁP: site cũ không còn trang mô tả, nên đây chỉ là diễn giải chung
+ * của từng hạng mục, ghép từ chính các bước trong PROCESS bên dưới. Studio cần đọc lại
+ * và sửa theo phạm vi thật trước khi lên production.
  * `short` là nhãn một-hai chữ cho hàng dịch vụ trên điện thoại (4 ô / 375px).
  */
 export const SERVICES = [
@@ -12,24 +13,28 @@ export const SERVICES = [
     num: '01',
     label: 'Thiết kế kiến trúc',
     short: 'Kiến trúc',
+    body: 'Mặt bằng công năng, hình khối, phối cảnh 3D và bản vẽ kiến trúc cho công trình xây mới hoặc cải tạo.',
   },
   {
     slug: 'thiet-ke-noi-that',
     num: '02',
     label: 'Thiết kế nội thất',
     short: 'Nội thất',
+    body: 'Bố trí không gian, vật liệu, ánh sáng và đồ nội thất cho từng phòng, kèm phối cảnh 3D.',
   },
   {
     slug: 'thiet-ke-landscape',
     num: '03',
-    label: 'Thiết kế landscape',
-    short: 'Landscape',
+    label: 'Thiết kế sân vườn',
+    short: 'Sân vườn',
+    body: 'Sân vườn, cây xanh, lối đi và mặt nước quanh công trình.',
   },
   {
     slug: 'thi-cong-xay-dung',
     num: '04',
     label: 'Thi công xây dựng',
     short: 'Thi công',
+    body: 'Thi công theo hồ sơ thiết kế, có dự toán và tiến độ trước khi khởi công.',
   },
 ] as const;
 
@@ -66,8 +71,8 @@ export const PROCESS: readonly ProcessStep[] = [
   },
   {
     num: '03',
-    title: 'Đề xuất concept',
-    body: 'Moodboard, mặt bằng công năng, định hướng vật liệu.',
+    title: 'Đề xuất ý tưởng',
+    body: 'Bảng ý tưởng, mặt bằng công năng, định hướng vật liệu.',
     phase: 'y-tuong',
   },
   {

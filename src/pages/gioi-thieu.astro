@@ -21,17 +21,20 @@ const stats = [
 ---
 
 <BaseLayout
-  title="Studio"
+  title="Giới thiệu"
   description={`${site.legalName} — văn phòng kiến trúc tại ${site.city}, hoạt động từ ${site.foundedYear}.`}
   showFooterContact={false}
 >
-  <PageHead label={`${site.city} — từ ${site.foundedYear}`} title="Ánh sáng, thông gió, vật liệu địa phương." />
+  <PageHead
+    title="Giới thiệu"
+    lead={`Văn phòng kiến trúc tại ${site.city}, hoạt động từ ${site.foundedYear}. Ưu tiên ánh sáng, thông gió và vật liệu địa phương.`}
+  />
 
   <figure data-skeleton class="relative aspect-[3/2] overflow-hidden bg-paper-deep md:aspect-[21/9]">
     <div class="absolute inset-x-0 -top-[7%] h-[114%]">
       <Picture
         src={studioImage}
-        alt={`Văn phòng làm việc của ${site.name}`}
+        alt={`Phối cảnh một công trình do ${site.name} thiết kế`}
         formats={['avif', 'webp']}
         fallbackFormat="jpeg"
         widths={[640, 1280, 1800]}
@@ -45,32 +48,33 @@ const stats = [
     </div>
   </figure>
 
-  <Band label="Giá trị">
+  <!-- Hai con số nằm ngay dưới ảnh: thứ khách tìm đầu tiên ở trang giới thiệu. -->
+  <dl class="grid grid-cols-2 gap-px border-b border-line bg-line">
+    {
+      stats.map((stat) => (
+        <div class="bg-paper px-5 py-6 md:px-10 md:py-10">
+          <dd class="text-display leading-none font-semibold tracking-tight tabular-nums">{stat.n}</dd>
+          <dt class="mt-2 text-[0.9375rem] text-ink-soft">{stat.label}</dt>
+        </div>
+      ))
+    }
+  </dl>
+
+  <Band label="Giá trị theo đuổi">
     <IndexList items={VALUES} />
   </Band>
 
-  <Band label="Vì sao chọn" tone="deep">
-    <dl slot="aside" class="mt-8 flex gap-10">
-      {
-        stats.map((stat) => (
-          <div>
-            <dd class="text-display leading-none font-light tracking-tight tabular-nums">{stat.n}</dd>
-            <dt class="label mt-2.5">{stat.label}</dt>
-          </div>
-        ))
-      }
-    </dl>
-
+  <Band label={`Vì sao chọn ${site.name}`} tone="deep">
     <IndexList items={WHY_US} />
   </Band>
 
-  <Band label="Nhóm">
+  <Band label="Kiến trúc sư">
     <ul class="grid gap-8 sm:grid-cols-3">
       {
         TEAM.map((member) => (
           <li>
-            <p class="text-title leading-tight font-light tracking-tight">{member.name}</p>
-            <p class="label mt-2">{member.role}</p>
+            <p class="text-title leading-tight font-semibold">{member.name}</p>
+            <p class="mt-1 text-[0.9375rem] text-ink-soft">{member.role}</p>
           </li>
         ))
       }

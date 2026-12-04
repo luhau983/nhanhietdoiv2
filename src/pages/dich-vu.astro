@@ -5,19 +5,14 @@ import IndexList from '@/components/section/IndexList.astro';
 import PageHead from '@/components/section/PageHead.astro';
 import ClosingCta from '@/components/section/ClosingCta.astro';
 import { ROUTES, typePath } from '@/config/routes';
-import { PROCESS, SERVICES } from '@/config/services';
+import { PROCESS, PROCESS_BY_PHASE, SERVICES } from '@/config/services';
 import { site } from '@/config/site';
 import { countByType, getProjects } from '@/lib/projects';
 
 const projects = await getProjects();
-const types = countByType(projects);
+// Chỉ nêu loại hình đã có dự án: một cái tên không bấm được chỉ làm khách thắc mắc.
+const types = countByType(projects).filter((type) => type.count > 0);
 const ctaProject = projects.find((p) => p.data.featured) ?? projects[0];
-
-const services = SERVICES.map((s) => ({
-  id: s.slug,
-  num: s.num,
-  title: s.label,
-}));
 ---
 
 <BaseLayout
@@ -25,40 +20,61 @@ const services = SERVICES.map((s) => ({
   description={`${site.name} nhận ${SERVICES.map((s) => s.label.toLowerCase()).join(', ')} cho nhà ở và công trình thương mại.`}
   showFooterContact={false}
 >
-  <PageHead label="Dịch vụ" title="Từ bản vẽ đầu tiên tới ngày bàn giao." />
+  <PageHead title="Dịch vụ" lead="Từ bản vẽ đầu tiên tới ngày bàn giao: thiết kế riêng từng phần, hoặc trọn gói cả thi công." />
 
-  <Band label="Nhận làm">
-    <IndexList items={services} />
+  <Band label="Studio nhận làm" intro={`${SERVICES.length} dịch vụ, làm riêng lẻ hoặc kết hợp.`}>
+    <ol class="grid gap-3 sm:grid-cols-2">
+      {
+        SERVICES.map((service) => (
+          <li id={service.slug} class="card scroll-mt-[calc(var(--header-h)+1rem)] p-5 md:p-7">
+            <span class="label tabular-nums">{service.num}</span>
+            <h3 class="mt-2 text-title leading-[1.3] font-semibold">{service.label}</h3>
+            <p class="mt-2 text-base text-ink-soft">{service.body}</p>
+          </li>
+        ))
+      }
+    </ol>
   </Band>
 
-  <!-- Loại hình: có dự án thì dẫn sang lưới đã lọc, chưa có thì chỉ nêu tên. -->
-  <Band label="Loại hình" tone="deep">
-    <ul class="flex flex-wrap gap-x-10 gap-y-3">
+  <Band label="Loại công trình" intro="Bấm vào một loại để xem các dự án đã làm." tone="deep">
+    <ul class="flex flex-wrap gap-2">
       {
         types.map((type) => (
-          <li class="text-title leading-tight font-light tracking-tight">
-            {type.count > 0 ? (
-              <a href={typePath(type.slug)} class="link-underline">
-                {type.label}
-                <sup class="-top-[1.4em] ml-1 text-[0.625rem] tracking-normal text-muted tabular-nums">
-                  {type.count}
-                </sup>
-              </a>
-            ) : (
-              <span class="text-muted">{type.label}</span>
-            )}
+          <li>
+            <a
+              href={typePath(type.slug)}
+              class="inline-flex min-h-11 items-center gap-2 rounded-full border border-ink/25 bg-paper px-4 text-[0.9375rem] font-medium transition-colors duration-300 hover:border-ink"
+            >
+              {type.label}
+              <span class="text-[0.8125rem] font-normal text-muted tabular-nums">{type.count}</span>
+            </a>
           </li>
         ))
       }
     </ul>
 
-    <a href={ROUTES.projects} class="link-underline mt-8 inline-block text-sm">
-      Tất cả {projects.length} dự án →
+    <a href={ROUTES.projects} class="link-underline mt-6 inline-block text-[0.9375rem] font-medium">
+      Xem tất cả {projects.length} dự án →
     </a>
   </Band>
 
-  <Band label="Quy trình" id="quy-trinh">
-    <IndexList items={PROCESS} />
+  <Band
+    label="Quy trình làm việc"
+    intro={`${PROCESS_BY_PHASE.length} giai đoạn, ${PROCESS.length} bước. Gia chủ duyệt xong bước trước mới sang bước sau.`}
+    id="quy-trinh"
+  >
+    <div class="space-y-10">
+      {
+        PROCESS_BY_PHASE.map((phase, i) => (
+          <div>
+            <p class="mb-3 text-base font-semibold">
+              <span class="text-muted">Giai đoạn {i + 1} ·</span> {phase.label}
+            </p>
+            <IndexList items={phase.steps} />
+          </div>
+        ))
+      }
+    </div>
   </Band>
 
   <ClosingCta image={ctaProject?.data.cover} />

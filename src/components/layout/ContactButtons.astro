@@ -39,7 +39,7 @@ const barChannels = contactChannels.filter((c) => BAR_IDS.includes(c.id));
       <a
         href={channel.href}
         class:list={[
-          'flex h-14 items-center justify-center text-[0.6875rem] tracking-[0.16em] uppercase',
+          'flex h-14 items-center justify-center text-[0.875rem] font-semibold',
           i === 0 ? 'bg-ink text-paper' : 'border-l border-line text-ink',
         ]}
         target={isExternal(channel.href) ? '_blank' : undefined}
@@ -57,7 +57,7 @@ const barChannels = contactChannels.filter((c) => BAR_IDS.includes(c.id));
       contactChannels.map((channel, i) => (
         <a
           href={channel.href}
-          class="rounded-full bg-ink px-5 py-2.5 text-[0.6875rem] tracking-[0.16em] text-paper uppercase transition-colors duration-300 hover:bg-ink-soft"
+          class="rounded-full bg-ink px-5 py-2.5 text-[0.875rem] font-semibold text-paper transition-colors duration-300 hover:bg-ink-soft"
           style={`--stagger: ${i * 40}ms`}
           target={isExternal(channel.href) ? '_blank' : undefined}
           rel={isExternal(channel.href) ? 'noopener noreferrer' : undefined}

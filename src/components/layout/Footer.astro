@@ -22,13 +22,13 @@ const year = new Date().getFullYear();
         <div class="md:col-span-6">
           <a
             href={ROUTES.contact}
-            class="link-underline text-display leading-none font-light tracking-[-0.025em]"
+            class="link-underline text-display leading-none font-semibold tracking-[-0.015em]"
           >
             Liên hệ
           </a>
         </div>
 
-        <ul class="space-y-1.5 text-sm text-ink-soft md:col-span-3">
+        <ul class="space-y-2 text-[0.9375rem] text-ink-soft md:col-span-3">
           <li>
             <a href={`tel:${site.phoneHref}`} class="link-underline">
               {site.phone}
@@ -42,7 +42,7 @@ const year = new Date().getFullYear();
           {site.address && <li class="max-w-[26ch] pt-3 text-muted">{site.address}</li>}
         </ul>
 
-        <ul class="space-y-1.5 text-sm text-ink-soft md:col-span-3">
+        <ul class="space-y-2 text-[0.9375rem] text-ink-soft md:col-span-3">
           {site.socials.map((s) => (
             <li>
               <a href={s.href} class="link-underline" target="_blank" rel="noopener noreferrer">
@@ -57,7 +57,7 @@ const year = new Date().getFullYear();
 
   <div
     class:list={[
-      'flex flex-wrap items-center justify-between gap-x-8 gap-y-3 py-6 text-xs text-muted',
+      'flex flex-wrap items-center justify-between gap-x-8 gap-y-3 py-6 text-[0.8125rem] text-muted',
       showContact && 'border-t border-line',
     ]}
   >

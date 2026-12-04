@@ -6,6 +6,8 @@ export type Project = CollectionEntry<'projects'>;
 export interface TypeCount {
   slug: ProjectTypeSlug;
   label: string;
+  /** Tên ngắn cho chip lọc. */
+  short: string;
   count: number;
 }
 
@@ -22,6 +24,7 @@ export function countByType(projects: readonly Project[]): TypeCount[] {
   return PROJECT_TYPES.map((type) => ({
     slug: type.slug,
     label: type.label,
+    short: type.short,
     count: projects.filter((p) => p.data.type === type.slug).length,
   }));
 }

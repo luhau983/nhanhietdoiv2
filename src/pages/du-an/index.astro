@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHead from '@/components/section/PageHead.astro';
 import TypeFilter from '@/components/project/TypeFilter.astro';
 import WorkWall from '@/components/project/WorkWall.astro';
 import { ROUTES } from '@/config/routes';
@@ -13,12 +14,7 @@ const projects = await getProjects();
   title="Dự án"
   description={`Dự án của ${site.name}: nhà phố, biệt thự, căn hộ, khách sạn — resort, cafe — nhà hàng, spa, showroom.`}
 >
-  <!-- Thanh lọc là toàn bộ phần chữ của trang. Còn lại để ảnh nói. -->
-  <h1 class="sr-only">Dự án</h1>
-
-  <!-- Khoảng chừa header nằm ở div riêng: thanh lọc dính (sticky) trên điện thoại, nếu
-       mang cả padding này thì lúc dính nó cao gấp đôi. -->
-  <div class="h-[var(--header-h)] md:h-[calc(var(--header-h)+2rem)]"></div>
+  <PageHead title="Dự án" lead="Chọn một loại hình để lọc, bấm vào ảnh để xem chi tiết." />
 
   <TypeFilter types={countByType(projects)} total={projects.length} class="md:pb-4" />
 

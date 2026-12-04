@@ -12,12 +12,10 @@ interface Props {
 const { types, total, class: className } = Astro.props;
 
 /*
-  Hiện ĐỦ mọi loại hình studio nhận làm, kể cả loại chưa có dự án đăng: khách cần
-  biết studio làm được gì, không chỉ cái gì đã chụp ảnh. Loại có dự án là nút lọc
-  kèm số đếm; loại chưa có chỉ là chữ mờ — không bấm ra lưới trống.
+  Chỉ hiện loại hình ĐÃ CÓ dự án. Bản trước để cả loại chưa có thành chữ mờ không bấm
+  được — khách không hiểu vì sao nó bị tắt, và trên desktop nó rớt một mình xuống dòng hai.
 */
 const withProjects = types.filter((t) => t.count > 0);
-const withoutProjects = types.filter((t) => t.count === 0);
 ---
 
 <div
@@ -42,15 +40,10 @@ const withoutProjects = types.filter((t) => t.count === 0);
     {
       withProjects.map((type) => (
         <li>
-          <button type="button" class="chip" data-filter={type.slug} aria-pressed="false">
-            {type.label} <sup>{type.count}</sup>
+          <button type="button" class="chip" data-filter={type.slug} aria-pressed="false" title={type.label}>
+            {type.short} <sup>{type.count}</sup>
           </button>
         </li>
-      ))
-    }
-    {
-      withoutProjects.map((type) => (
-        <li class="chip chip-off">{type.label}</li>
       ))
     }
   </ul>
@@ -78,13 +71,13 @@ const withoutProjects = types.filter((t) => t.count === 0);
   */
   .chip {
     display: inline-flex;
-    height: 2.5rem;
+    height: 2.75rem;
     align-items: center;
     gap: 0.35em;
     padding-inline: 1rem;
     border: 1px solid var(--color-line);
     border-radius: 999px;
-    font-size: 0.8125rem;
+    font-size: 0.875rem;
     color: var(--color-ink-soft);
     transition:
       background-color 0.35s var(--ease-hover),
@@ -136,7 +129,7 @@ const withoutProjects = types.filter((t) => t.count === 0);
     position: absolute;
     top: 0;
     left: 0;
-    height: 2.5rem;
+    height: 2.75rem;
     border-radius: 999px;
     border: 1px solid var(--color-ink);
     background-color: var(--pill-fill);
@@ -161,7 +154,7 @@ const withoutProjects = types.filter((t) => t.count === 0);
 
   .chip sup {
     top: -0.35em;
-    font-size: 0.625rem;
+    font-size: 0.75rem;
     font-variant-numeric: tabular-nums;
     opacity: 0.6;
   }

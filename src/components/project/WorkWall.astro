@@ -66,11 +66,11 @@ const FEATURE_WIDTHS = [480, 720, 960, 1280, 1600];
               />
             </div>
 
-            <div class="mt-2.5 flex flex-col-reverse gap-0.5 md:mt-3 md:flex-row md:items-baseline md:justify-between md:gap-4">
-              <p class="truncate text-sm leading-snug md:text-[0.9375rem]">
+            <div class="mt-2.5 md:mt-3">
+              <p class="truncate text-[0.9375rem] leading-snug font-semibold md:text-base">
                 <span class="link-underline">{project.data.title}</span>
               </p>
-              <p class="shrink-0 text-[0.625rem] tracking-[0.14em] text-muted uppercase">
+              <p class="mt-0.5 truncate text-[0.8125rem] leading-snug text-muted">
                 {typeLabel(project.data.type)}
               </p>
             </div>
@@ -95,9 +95,10 @@ const FEATURE_WIDTHS = [480, 720, 960, 1280, 1600];
               </span>
             </span>
           </span>
-          {/* Dòng trống giữ chỗ chú thích để đáy ô mực thẳng với đáy ảnh cùng hàng. */}
-          <span class="mt-2.5 text-sm leading-snug md:mt-3 md:text-[0.9375rem]" aria-hidden="true">
-            &nbsp;
+          {/* Hai dòng trống giữ chỗ chú thích để đáy ô mực thẳng với đáy ảnh cùng hàng. */}
+          <span class="mt-2.5 block md:mt-3" aria-hidden="true">
+            <span class="block text-[0.9375rem] leading-snug md:text-base">&nbsp;</span>
+            <span class="mt-0.5 block text-[0.8125rem] leading-snug">&nbsp;</span>
           </span>
         </a>
       </li>

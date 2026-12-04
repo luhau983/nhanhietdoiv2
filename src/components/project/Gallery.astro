@@ -145,7 +145,7 @@ const activeSlug = (groups.find((g) => g.items.length > 0) ?? groups[0]).slug;
                 tabindex={isActive ? 0 : -1}
                 disabled={group.items.length === 0}
                 data-gallery-tab={group.slug}
-                class="label -mb-px border-b border-transparent py-4 transition-colors duration-500 ease-[var(--ease-hover)] aria-selected:border-ink aria-selected:text-ink enabled:hover:text-ink disabled:cursor-not-allowed disabled:opacity-35 max-sm:disabled:hidden"
+                class="label -mb-px border-b border-transparent py-4 transition-colors duration-500 ease-[var(--ease-hover)] aria-selected:border-ink aria-selected:text-ink enabled:hover:text-ink disabled:cursor-not-allowed disabled:hidden"
               >
                 {group.label}
                 {/* Mờ hơn nhãn: nhãn "Ảnh 3D" vốn đã kết thúc bằng chữ số, để số

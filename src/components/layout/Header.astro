@@ -1,9 +1,10 @@
 ---
 import { Image } from 'astro:assets';
 import logo from '@/assets/logo.png';
-import { site } from '@/config/site';
+import { contactChannels, site } from '@/config/site';
 
 const path = Astro.url.pathname;
+const zalo = contactChannels.find((c) => c.id === 'zalo');
 
 function isActive(href: string) {
   return path === href || path.startsWith(`${href}/`);
@@ -48,14 +49,34 @@ function isActive(href: string) {
         site.nav.map((item) => (
           <a
             href={item.href}
-            class="py-3 text-title font-light tracking-tight"
+            class="py-3 text-title font-semibold tracking-tight"
             aria-current={isActive(item.href) ? 'page' : undefined}
           >
             {item.label}
           </a>
         ))
       }
-      <a href={`mailto:${site.email}`} class="label mt-8">{site.email}</a>
+      {/* Mở menu thì thanh liên hệ đáy bị che — đưa hai kênh chính vào ngay trong menu. */}
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a
+          href={`tel:${site.phoneHref}`}
+          class="inline-flex min-h-12 items-center rounded-full bg-ink px-6 text-[0.9375rem] font-semibold text-paper"
+        >
+          Gọi {site.phone}
+        </a>
+        {
+          zalo && (
+            <a
+              href={zalo.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex min-h-12 items-center rounded-full border border-ink px-6 text-[0.9375rem] font-semibold"
+            >
+              Nhắn Zalo
+            </a>
+          )
+        }
+      </div>
     </nav>
   </div>
 
