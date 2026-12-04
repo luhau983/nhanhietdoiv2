@@ -42,14 +42,15 @@ function isActive(href: string) {
   <input id="nav-toggle" type="checkbox" class="peer sr-only" />
 
   <div
-    class="invisible fixed inset-0 bg-paper text-ink opacity-0 transition-[opacity,visibility] duration-500 ease-[var(--ease-out-expo)] max-md:peer-checked:visible max-md:peer-checked:opacity-100 md:hidden"
+    class="invisible fixed inset-0 bg-paper text-ink opacity-0 transition-[opacity,visibility] duration-300 ease-[var(--ease-hover)] max-md:peer-checked:visible max-md:peer-checked:opacity-100 md:hidden"
   >
     <nav class="flex h-full flex-col justify-center gap-2 px-6" aria-label="Menu chính">
       {
-        site.nav.map((item) => (
+        site.nav.map((item, i) => (
           <a
             href={item.href}
-            class="py-3 text-title font-semibold tracking-tight"
+            class="menu-item py-3 text-title font-semibold tracking-tight"
+            style={`--i: ${i}`}
             aria-current={isActive(item.href) ? 'page' : undefined}
           >
             {item.label}
@@ -57,7 +58,7 @@ function isActive(href: string) {
         ))
       }
       {/* Mở menu thì thanh liên hệ đáy bị che — đưa hai kênh chính vào ngay trong menu. */}
-      <div class="mt-8 flex flex-wrap gap-3">
+      <div class="menu-item mt-8 flex flex-wrap gap-3" style={`--i: ${site.nav.length}`}>
         <a
           href={`tel:${site.phoneHref}`}
           class="inline-flex min-h-12 items-center rounded-full bg-ink px-6 text-[0.9375rem] font-semibold text-paper"
@@ -175,6 +176,33 @@ function isActive(href: string) {
   .nav-cta[aria-current='page'] {
     background-color: var(--color-ink);
     color: var(--color-paper);
+  }
+
+  /*
+    Mục menu mobile trượt lên lần lượt (cách nhau 45ms) khi mở. Lúc đóng thì không trễ:
+    cả lớp phủ mờ đi cùng lúc, không ai muốn chờ từng dòng rút lui.
+  */
+  .menu-item {
+    opacity: 0;
+    transform: translateY(0.5rem);
+    transition:
+      opacity 0.2s linear,
+      transform 0.2s linear;
+  }
+
+  #nav-toggle:checked ~ div .menu-item {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 0.45s var(--ease-hover) calc(80ms + var(--i, 0) * 45ms),
+      transform 0.45s var(--ease-hover) calc(80ms + var(--i, 0) * 45ms);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .menu-item {
+      opacity: 1;
+      transform: none;
+    }
   }
 
   /* Khoá scroll khi menu mở. :has() tránh phải viết JS toggle class lên body. */

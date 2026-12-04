@@ -105,6 +105,25 @@
     outline-offset: 3px;
   }
 
+  /*
+    Phản hồi chạm trên điện thoại. Tắt ô xám mặc định của trình duyệt (nó nháy đè lên
+    ảnh), thay bằng mờ nhẹ ngay lúc ngón tay chạm — chỉ đổi opacity nên chạy trên
+    compositor, không vẽ lại gì.
+  */
+  a,
+  button,
+  label {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  @media (hover: none) {
+    a:active,
+    button:active {
+      opacity: 0.72;
+      transition: opacity 0.08s linear;
+    }
+  }
+
   img {
     /* Chặn CLS: ảnh luôn giữ tỉ lệ khung đã khai báo. */
     max-width: 100%;
@@ -165,13 +184,26 @@
 }
 
 @layer utilities {
+  /*
+    Mục nằm dưới màn hình đầu: trình duyệt bỏ qua dựng hình và layout cho tới khi sắp cuộn
+    tới. Trang ít việc hơn lúc mới vào và lúc cuộn nên các chuyển động khác không bị tranh
+    khung hình. `auto 480px` là chiều cao ước lượng lần đầu; sau lần dựng đầu tiên trình
+    duyệt nhớ chiều cao thật nên thanh cuộn không nhảy.
+  */
+  .cv-auto {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 480px;
+  }
+
   /* Trạng thái đầu của reveal. JS chỉ việc gắn [data-revealed]. */
   [data-reveal] {
     opacity: 0;
-    transform: translateY(1rem);
+    /* Quãng ngắn, hai thuộc tính cùng nhịp: bản trước trượt 16px trong 1.1s còn mờ trong
+       0.9s — chữ đã rõ mà vẫn còn bò lên, đọc ra là "trễ" chứ không phải "mượt". */
+    transform: translateY(0.625rem);
     transition:
-      opacity 0.9s var(--ease-hover),
-      transform 1.1s var(--ease-out-expo);
+      opacity 0.6s var(--ease-hover),
+      transform 0.6s var(--ease-hover);
     transition-delay: var(--reveal-delay, 0ms);
   }
 
@@ -210,7 +242,7 @@
 
   [data-img-fade].is-loaded {
     opacity: 1;
-    animation: img-fade-in 0.9s var(--ease-out-expo);
+    animation: img-fade-in 0.5s var(--ease-hover);
   }
 
   /*
@@ -270,7 +302,7 @@
   có dòng này thì ảnh bị bóp méo suốt quãng nội suy thay vì được cắt dần.
 */
 ::view-transition-group(*) {
-  animation-duration: 0.6s;
+  animation-duration: 0.5s;
   animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -279,7 +311,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  animation-duration: 0.45s;
+  animation-duration: 0.4s;
   animation-timing-function: cubic-bezier(0.33, 1, 0.68, 1);
 }
 
@@ -298,7 +330,19 @@
 /* Nền trang chỉ hoà mờ nhẹ — phần chuyển động để dành cho ảnh. */
 ::view-transition-old(root),
 ::view-transition-new(root) {
-  animation-duration: 0.4s;
+  animation-duration: 0.3s;
+}
+
+/*
+  Tên công trình dưới mỗi ô: giữ nguyên chữ, chỉ trượt theo ô ảnh. Mặc định trình duyệt
+  hoà mờ ảnh chụp cũ với mới — chữ giống hệt nhau mà vẫn nhoè đi một nhịp giữa chừng.
+*/
+::view-transition-old(.tile-caption) {
+  display: none;
+}
+
+::view-transition-new(.tile-caption) {
+  animation: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -65,7 +65,10 @@ const FEATURE_WIDTHS = [480, 720, 960, 1280, 1600];
               />
             </div>
 
-            <div class="mt-2.5 md:mt-3">
+            <div
+              class="tile-caption mt-2.5 md:mt-3"
+              style={`view-transition-name: caption-${project.id}; view-transition-class: tile-caption`}
+            >
               <p class="truncate text-[0.9375rem] leading-snug font-semibold md:text-base">
                 <span class="link-underline">{project.data.title}</span>
               </p>
